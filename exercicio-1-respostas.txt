@@ -1,0 +1,197 @@
+# Inatel - Instituto Nacional de Telecomunicações
+## C06 - POO com Java
+**Exercício 1**
+**Professor:** Flávio Henrique Madureira Bergamini
+
+---
+
+### Instruções
+* As questões alternativas e dissertativas deverão ser respondidas neste mesmo arquivo ou em um arquivo a parte.
+* Os programas desenvolvidos deverão ser entregues pelo GitHub e ter seu link registrado na respectiva questão.
+
+---
+
+### QUESTÃO 1
+Analise o código abaixo:
+
+```java
+int x = 10;
+if (x > 5) {
+    System.out.println("Maior que 5");
+} else {
+    System.out.println("Menor ou igual a 5");
+}
+```
+
+**a)** Qual será a saída do programa?
+**b)** Explique o papel da estrutura condicional no controle de fluxo.
+
+**Sua Resposta:**
+> **a)** A saída será 'Maior que 5' pois x é igual à 10.
+>
+> **b)** A estrutura condicional nos possibilida seguir por diferentes caminhos dependendo dos resultados, no caso do exemplo caso a variavel for maior que 5 nos retornamos um valor, caso contrário nós retornamos outro. 
+
+
+---
+
+### QUESTÃO 2
+Analise as afirmativas sobre execução nativa (C/C++) e execução pela JVM:
+* **I** - Execução nativa possui maior portabilidade. 'f'
+* **II** - A JVM realiza gerenciamento automático de memória. 'v'
+* **III** - Execução nativa exige compilação específica para cada sistema operacional. 'v'
+* **IV** - A JVM utiliza JIT para melhorar desempenho. 'v'
+
+Assinale a alternativa correta:
+a) Apenas I e II estão corretas
+b) Apenas II, III e IV estão corretas
+c) Apenas I, III e IV estão corretas
+d) Todas estão corretas
+
+**Sua Resposta:**
+> b
+
+
+---
+
+### QUESTÃO 3
+Sobre JRE, JDK e JVM:
+a) A JVM pode ser baixada separadamente. 'f'
+b) A JDK contém apenas a JVM. 'f'
+c) A JRE é suficiente para executar aplicações Java, mas não para desenvolvê-las. 'v'
+d) A JDK não contém a JRE. 'f'
+
+**Sua Resposta:**
+> c
+
+
+---
+
+### QUESTÃO 4
+Considere o código:
+
+```java
+byte x = 127;
+x++;
+System.out.println(x);
+```
+
+O que será impresso?
+a) 128
+b) -128
+c) Erro de compilação
+d) 0
+
+**Sua Resposta:**
+> b
+
+
+---
+
+### QUESTÃO 5
+Sobre tipos primitivos em Java, assinale a alternativa correta:
+a) byte, short e int diferem apenas no nome, mas ocupam o mesmo espaço em memória.
+b) Todos armazenam números inteiros, mas possuem diferentes intervalos de valores.
+c) int ocupa menos memória que byte.
+d) short possui maior capacidade que int.
+
+**Sua Resposta:**
+> b
+
+
+---
+
+### QUESTÃO 6
+Sobre a JVM, assinale a alternativa INCORRETA:
+a) Possui Garbage Collector.
+b) Realiza escalonamento de threads.
+c) Executa diretamente arquivos .java.
+d) Utiliza bytecode (.class).
+
+**Sua Resposta:**
+> c
+
+
+---
+
+### QUESTÃO 7
+Sobre execução nativa e execução pela JVM, marque a alternativa em que a execução nativa é mais indicada:
+a) Sistemas empresariais distribuídos
+b) Aplicações web multiplataforma
+c) Jogos de alto desempenho
+d) Projetos grandes de longa manutenção
+
+**Sua Resposta:**
+> c
+
+
+---
+
+### QUESTÃO 8
+O Java é uma linguagem compilada? Justifique.
+
+**Sua Resposta:**
+> É uma linguagem hibrida, pois o codigo java é convertido para um bytecode .class, e esse sim vai ser compilado para linguagem de maquina.
+
+
+---
+
+### QUESTÃO 9
+Explique a diferença entre JDK e JRE. Em que situação cada uma deve ser utilizada?
+
+**Sua Resposta:**
+> A JDK é utilizada por desenvolvedores para criar programas em java, nela possui todas as ferramentas necessárias para isso. Já a JRE é o ambiente que precisamos para executar qualquer programa feito em java.
+
+
+---
+
+### QUESTÃO 10
+Utilizando a classe `Scanner` para entrar com dados pelo teclado e os métodos de manipulação de String, refaça o Exercício 2 realizado em sala de aula mas agora usando a declaração explícita de variáveis.
+
+Você e seus amigos foram ao cinema e querem calcular o valor arrecadado na última sessão. Você precisa colher as informações da quantidade de ingressos de meia-entrada e entrada inteira, também precisa colher os valores dos dois tipos de ingressos. O usuário pode digitar os valores dos ingressos usando vírgula ou ponto e uma das suas funções como programador é tratar esse evento.
+
+**Faça um programa que:**
+1. Receba a quantidade de cada tipo de ingresso e seus respectivos valores fornecidos pelo usuário.
+2. Calcule o total arrecadado com ingressos inteiros.
+3. Calcule o total arrecadado com meia-entrada.
+4. Calcule o valor total arrecadado na sessão.
+5. Calcule o valor médio pago por ingresso.
+6. Imprima todos os resultados na tela.
+
+**Resposta:**
+>
+```java
+import java.util.Scanner;
+
+public class Main {
+  public static void main(String args[]) {
+    Scanner teclado = new Scanner(System.in);
+
+    System.out.println("Digite a quantidade de entradas inteiras: ");
+    int qtdInteira = teclado.nextInt();
+    System.out.println("Digite a quantidade de entradas meias: ");
+    int qtdMeia = teclado.nextInt();
+    teclado.nextLine();
+
+
+    System.out.println("Digite o valor da inteira: ");
+    String textoValorInteira = teclado.nextLine();
+    textoValorInteira = textoValorInteira.replace(",", ".");
+    double valorInteira = Double.parseDouble(textoValorInteira);
+
+    System.out.println("Digite o valor da meia: ");
+    String textoValorMeia = teclado.nextLine();
+    textoValorMeia = textoValorMeia.replace(",", ".");
+    double valorMeia = Double.parseDouble(textoValorMeia);
+
+    double totalInteiraEntrada = qtdInteira * valorInteira;
+    double totalMeiaEntrada = qtdMeia * valorMeia;
+    double totalArrecadado = totalInteiraEntrada + totalMeiaEntrada;
+    double mediaPorIngresso = totalArrecadado / (qtdInteira + qtdMeia);
+    System.out.println("total arrecadado com ingressos inteiros: " + totalInteiraEntrada);
+    System.out.println("total arrecadado com meia-entrada: " + totalMeiaEntrada);
+    System.out.println("valor total arrecadado na sessão: " + totalArrecadado);
+    System.out.println("valor médio pago por ingresso: " + mediaPorIngresso);
+
+  }
+}
+```
